@@ -79,14 +79,16 @@ export const site = {
   founder: "Mikołaj",
   /**
    * Production URL used for canonical links, hreflang, sitemap and Open Graph.
-   * Set NEXT_PUBLIC_SITE_URL in your hosting environment. On Vercel the
-   * production domain is picked up automatically.
+   * NEXT_PUBLIC_SITE_URL overrides it; Vercel production builds use the
+   * studio's public address, other builds fall back to their own domain.
    */
   url:
     process.env.NEXT_PUBLIC_SITE_URL ??
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : "http://localhost:3000"),
+    (process.env.VERCEL_ENV === "production"
+      ? "https://miko-studio.vercel.app"
+      : process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : "http://localhost:3000"),
   email: "nikolaidod22@gmail.com",
   /**
    * Phone shown in the contact section, e.g. { display: "+48 600 000 000", href: "tel:+48600000000" }.
