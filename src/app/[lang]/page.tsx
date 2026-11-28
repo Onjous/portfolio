@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { Intro } from "@/components/home/intro";
 import { Hero } from "@/components/home/hero";
 import { Showcase } from "@/components/home/showcase";
-import { ProjectIndex } from "@/components/home/project-index";
+import { Offer } from "@/components/home/offer";
 import { About } from "@/components/home/about";
 import { Services } from "@/components/home/services";
 import { Process } from "@/components/home/process";
@@ -33,7 +33,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <Intro />
       <Hero />
       <Showcase />
-      <ProjectIndex />
+      <Offer lang={lang} />
       <About lang={lang} />
       <Services lang={lang} />
       <Process />

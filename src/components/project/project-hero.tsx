@@ -38,7 +38,7 @@ export function ProjectHero({ project }: { project: Project }) {
       {!real && <PlaceholderTag lang={lang} className="left-[var(--gutter)] top-24 md:top-28" />}
 
       <div className="px-gutter relative mt-auto pb-10 pt-40 md:pb-14">
-        <Link href={homePath(lang, "indeks")} className="eyebrow group mb-10 inline-flex items-center gap-2 text-bone/80 hover:text-lime">
+        <Link href={homePath(lang, "projekty")} className="eyebrow group mb-10 inline-flex items-center gap-2 text-bone/80 hover:text-lime">
           <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" aria-hidden="true" />
           {t.project.back}
         </Link>

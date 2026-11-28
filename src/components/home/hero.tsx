@@ -4,7 +4,7 @@ import Link from "next/link";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useRef } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { projects, site } from "@/config/site";
+import { site } from "@/config/site";
 import { useLang } from "@/i18n/lang-context";
 import { useMotionOK } from "@/lib/hooks";
 
@@ -29,8 +29,14 @@ export function Hero() {
         <p className="eyebrow hidden text-mute md:col-span-5 md:col-start-5 md:block">
           {t.hero.intro}
         </p>
-        <p className="eyebrow text-right text-mute md:col-span-3 md:col-start-10">
-          {t.hero.projects} 01—{String(projects.length).padStart(2, "0")}
+        <p className="text-right md:col-span-3 md:col-start-10">
+          <Link
+            href="#oferta"
+            className="eyebrow group inline-flex items-center gap-2 rounded-full border border-lime/60 px-3 py-1.5 text-lime transition-colors hover:bg-lime hover:text-ink"
+          >
+            {t.hero.offer} {site.priceFrom}
+            <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:rotate-45" aria-hidden="true" />
+          </Link>
         </p>
       </div>
 

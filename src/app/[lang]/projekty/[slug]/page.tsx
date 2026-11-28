@@ -3,11 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
-import { getNextProject, getProject, projects, type Project, type ProjectScreen } from "@/config/site";
+import { getNextProject, getProject, projects, site, type Project, type ProjectScreen } from "@/config/site";
 import { ProjectHero } from "@/components/project/project-hero";
 import { ProjectVisual, PlaceholderTag } from "@/components/project/project-visual";
 import { Reveal, RevealLines } from "@/components/ui/reveal";
-import { hasLocale, locales, ogLocale, projectPath, type Locale } from "@/i18n/config";
+import { hasLocale, homePath, locales, ogLocale, projectPath, type Locale } from "@/i18n/config";
 import { dictionary, type Dictionary } from "@/i18n/dictionary";
 import { languageAlternates } from "@/lib/seo";
 import { titleLines } from "@/lib/utils";
@@ -92,6 +92,28 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/projekt
             </LiveLink>
           )}
         </div>
+      </section>
+
+      {/* Brief → what was done */}
+      <section aria-labelledby="zadanie" className="px-gutter grid grid-cols-1 gap-10 border-t border-line py-20 md:grid-cols-12 md:py-28">
+        <h2 id="zadanie" className="eyebrow text-mute md:col-span-3">
+          {t.project.brief}
+        </h2>
+        <Reveal className="md:col-span-4">
+          <p className="eyebrow mb-4 text-lime">{t.common.task} →</p>
+          <p className="text-xl leading-snug text-bone/90 md:text-2xl">{project.brief.task[lang]}</p>
+        </Reveal>
+        <Reveal className="md:col-span-4 md:col-start-9" delay={0.08}>
+          <p className="eyebrow mb-4 text-lime">{t.common.done}</p>
+          <ul className="space-y-3">
+            {project.brief.done[lang].map((item) => (
+              <li key={item} className="flex gap-3 text-lg leading-snug text-bone/85">
+                <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-lime" aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </section>
 
       {/* First screen, full-bleed */}
@@ -189,6 +211,25 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/projekt
               {t.project.live} — {t.project.soon}
             </span>
           )}
+        </div>
+      </section>
+
+      {/* Offer CTA */}
+      <section aria-label={t.project.ctaTitle} className="px-gutter border-t border-line py-16 md:py-24">
+        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <p className="display text-[8vw] md:text-[3.6vw]">{t.project.ctaTitle}</p>
+            <p className="mt-3 text-bone/70">
+              {t.project.ctaText} <span className="text-lime">{site.priceFrom}</span>
+            </p>
+          </div>
+          <Link
+            href={homePath(lang, "kontakt")}
+            className="group inline-flex shrink-0 items-center gap-3 rounded-full border border-bone/25 px-6 py-4 font-medium transition-colors hover:border-bone hover:bg-bone hover:text-ink"
+          >
+            {t.nav.cta}
+            <ArrowUpRight className="size-5 transition-transform group-hover:rotate-45" aria-hidden="true" />
+          </Link>
         </div>
       </section>
 

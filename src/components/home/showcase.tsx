@@ -65,6 +65,9 @@ export function Showcase() {
           ))}
         </ol>
       </div>
+      <Reveal className="px-gutter max-w-2xl pb-8 pt-16 text-sm text-mute md:pt-24">
+        <p>{t.showcase.note}</p>
+      </Reveal>
     </section>
   );
 }
@@ -201,6 +204,25 @@ function ShowcaseItem({
           <p className="eyebrow text-right text-bone/80 lg:col-span-3 lg:text-left">{project.category}</p>
           <p className="col-span-2 max-w-sm text-bone/70 lg:col-span-4">{project.summary[lang]}</p>
           <p className="eyebrow text-mute lg:col-span-2">{t.common.concept}</p>
+
+          {/* Brief → what was done */}
+          <div className="order-last col-span-2 grid grid-cols-1 gap-5 border-t border-line pt-4 sm:grid-cols-2 lg:col-span-8 lg:col-start-5 lg:gap-6">
+            <div>
+              <p className="eyebrow mb-2 text-mute">{t.common.task} →</p>
+              <p className="text-bone/80">{project.brief.task[lang]}</p>
+            </div>
+            <div>
+              <p className="eyebrow mb-2 text-mute">{t.common.done}</p>
+              <ul className="space-y-1.5 text-bone/80">
+                {project.brief.done[lang].map((item) => (
+                  <li key={item} className="flex gap-2">
+                    <span className="mt-[0.55em] size-1 shrink-0 rounded-full bg-lime" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
           <div className="flex flex-wrap items-start justify-end gap-x-5 gap-y-2 lg:col-span-2">
             <Link href={href} className="group inline-flex items-center gap-1.5 text-bone transition-colors hover:text-lime">
               {t.common.caseStudy}

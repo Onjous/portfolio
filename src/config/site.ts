@@ -21,6 +21,17 @@ import coffeeHome from "@/assets/projects/coffee-bakery/home.webp";
 import coffeeMenu from "@/assets/projects/coffee-bakery/menu.webp";
 import aetherHome from "@/assets/projects/aether-one/home.webp";
 import aetherExploded from "@/assets/projects/aether-one/exploded.webp";
+import arkadaHome from "@/assets/projects/arkada/home.webp";
+import arkadaTechnology from "@/assets/projects/arkada/technology.webp";
+import arkadaPricing from "@/assets/projects/arkada/pricing.webp";
+import arkadaMobileHome from "@/assets/projects/arkada/mobile-home.webp";
+import arkadaMobileServices from "@/assets/projects/arkada/mobile-services.webp";
+import brzozoweHome from "@/assets/projects/brzozowe/home.webp";
+import brzozoweBooking from "@/assets/projects/brzozowe/booking.webp";
+import brzozoweTeam from "@/assets/projects/brzozowe/team.webp";
+import brzozoweMobileHome from "@/assets/projects/brzozowe/mobile-home.webp";
+import brzozoweMobileContact from "@/assets/projects/brzozowe/mobile-contact.webp";
+import beyondHome from "@/assets/projects/beyond-earth/home.webp";
 
 export type SocialLink = { label: string; href: string };
 
@@ -50,6 +61,8 @@ export type Project = {
   typography: Localized;
   keywords: Localized<string[]>;
   scope: Localized<string[]>;
+  /** Card / case-study summary: the brief and what was delivered. */
+  brief: { task: Localized; done: Localized<string[]> };
   /** Live demo URL. Leave undefined to show "coming soon" instead of a link. */
   liveUrl?: string;
   cover: ProjectImage;
@@ -63,7 +76,7 @@ export const site = {
   name: "MIKO STUDIO",
   shortName: "MIKO",
   tagline: "Digital Design & Development.",
-  founder: "Mikołaj Dod",
+  founder: "Mikołaj",
   /**
    * Production URL used for canonical links, hreflang, sitemap and Open Graph.
    * Set NEXT_PUBLIC_SITE_URL in your hosting environment. On Vercel the
@@ -75,10 +88,18 @@ export const site = {
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : "http://localhost:3000"),
   email: "nikolaidod22@gmail.com",
+  /**
+   * Phone shown in the contact section, e.g. { display: "+48 600 000 000", href: "tel:+48600000000" }.
+   * Leave null to show e-mail and the contact form only.
+   */
+  phone: null as { display: string; href: string } | null,
+  /** Starting price of the website redesign offer (shown in the offer section). */
+  priceFrom: "2500 zł",
   socials: [{ label: "GitHub", href: "https://github.com/Onjous" }] as SocialLink[],
   /** Section anchors used by the navigation. */
   nav: [
     { key: "work", hash: "projekty" },
+    { key: "offer", hash: "oferta" },
     { key: "studio", hash: "studio" },
     { key: "process", hash: "proces" },
   ] as const,
@@ -86,8 +107,156 @@ export const site = {
 
 export const projects: Project[] = [
   {
-    slug: "atelier-auto",
+    slug: "arkada",
     index: "01",
+    name: "Arkada",
+    category: "Dental Clinic",
+    summary: {
+      pl: "Strona kliniki stomatologicznej w spokojnym, premium stylu — z cennikiem, technologiami i zapisem na wizytę w trzech krokach.",
+      en: "A calm, premium dental clinic website — with pricing, technology pages and a three-step appointment request.",
+    },
+    concept: {
+      pl: "Arkada to fikcyjna klinika stomatologiczna. Koncept „architektonicznego luksusu” buduje zaufanie spokojem: łuki, kość słoniowa, granat i szałwia, smukły szeryf w nagłówkach. Pacjent szybko znajduje to, czego szuka — zakres leczenia, ceny, sprzęt i lekarzy — a umówienie wizyty zajmuje chwilę.",
+      en: "Arkada is a fictional dental clinic. The “architectural luxury” concept builds trust through calm: arches, ivory, navy and sage, a slender serif for headlines. Patients quickly find what they need — treatments, prices, equipment and doctors — and requesting a visit takes a moment.",
+    },
+    direction: [
+      {
+        title: { pl: "Spokój zamiast stresu", en: "Calm instead of stress" },
+        text: {
+          pl: "Jasne tło, łukowe kadry i dużo powietrza — strona uspokaja, zanim pacjent przekroczy próg gabinetu.",
+          en: "Light backgrounds, arched frames and plenty of air — the site reassures before the patient walks in.",
+        },
+      },
+      {
+        title: { pl: "Technologia prostym językiem", en: "Technology in plain words" },
+        text: {
+          pl: "Każde urządzenie opisane z perspektywy pacjenta: do czego służy i co mu daje.",
+          en: "Each piece of equipment explained from the patient’s side: what it does and why it matters.",
+        },
+      },
+      {
+        title: { pl: "Wizyta w trzech krokach", en: "A visit in three steps" },
+        text: {
+          pl: "Formularz z wyborem usług, terminem i zgodą RODO. W wersji demo nic nie jest wysyłane.",
+          en: "A form with service choice, preferred time and GDPR consent. In the demo, nothing is submitted.",
+        },
+      },
+    ],
+    palette: [
+      { name: { pl: "Kość słoniowa", en: "Ivory" }, hex: "#F5F3EE" },
+      { name: { pl: "Granat", en: "Navy" }, hex: "#182A35" },
+      { name: { pl: "Szałwia", en: "Sage" }, hex: "#87999A" },
+      { name: { pl: "Piasek", en: "Sand" }, hex: "#B9A98E" },
+    ],
+    typography: {
+      pl: "Smukły szeryf z kursywą w nagłówkach i czytelny grotesk w tekście.",
+      en: "A slender serif with italics for headlines and a readable grotesque for text.",
+    },
+    keywords: { pl: ["Precyzja", "Spokój", "Zaufanie"], en: ["Precision", "Calm", "Trust"] },
+    scope: { pl: ["Projekt UI", "Cennik i podstrony usług", "Formularz wizyty", "Development", "SEO lokalne"], en: ["UI design", "Pricing and service pages", "Appointment form", "Development", "Local SEO"] },
+    brief: {
+      task: {
+        pl: "Klinika z pełnym zakresem leczenia potrzebuje strony, która wygląda tak nowocześnie jak jej gabinety — i skraca drogę do umówienia wizyty.",
+        en: "A full-service clinic needs a site that looks as modern as its surgeries — and shortens the path to booking a visit.",
+      },
+      done: {
+        pl: ["Identyfikacja „architektoniczny luksus” z autorskim logo", "Strony usług, technologii, zespołu i cennika", "Formularz wizyty w 3 krokach ze zgodą RODO", "Wersja mobilna i SEO lokalne"],
+        en: ["“Architectural luxury” identity with an original logo", "Service, technology, team and pricing pages", "Three-step appointment form with GDPR consent", "Mobile version and local SEO"],
+      },
+    },
+    cover: { src: arkadaHome, alt: { pl: "Arkada — strona główna kliniki stomatologicznej", en: "Arkada — dental clinic homepage" } },
+    screens: [
+      { kind: "desktop", src: arkadaHome, label: { pl: "Strona główna", en: "Homepage" }, alt: { pl: "Arkada — strona główna", en: "Arkada — homepage" } },
+      {
+        kind: "desktop",
+        src: arkadaTechnology,
+        label: { pl: "Technologie", en: "Technology" },
+        alt: { pl: "Arkada — sekcja technologii na granatowym tle", en: "Arkada — technology section on navy" },
+      },
+      { kind: "desktop", src: arkadaPricing, label: { pl: "Cennik", en: "Pricing" }, alt: { pl: "Arkada — cennik", en: "Arkada — price list" } },
+      { kind: "mobile", src: arkadaMobileHome, label: { pl: "Telefon — start", en: "Mobile — home" }, alt: { pl: "Arkada — strona główna na telefonie", en: "Arkada — homepage on a phone" } },
+      { kind: "mobile", src: arkadaMobileServices, label: { pl: "Telefon — usługi", en: "Mobile — services" }, alt: { pl: "Arkada — usługi na telefonie", en: "Arkada — services on a phone" } },
+    ],
+    art: "coffee",
+    theme: { tint: "rgba(185, 169, 142, 0.2)", accent: "#B9A98E" },
+  },
+  {
+    slug: "brzozowe",
+    index: "02",
+    name: "Brzozowe",
+    category: "Veterinary Clinic",
+    summary: {
+      pl: "Ciepła, redakcyjna strona przychodni weterynaryjnej — zespół, usługi i kreator wizyty krok po kroku.",
+      en: "A warm, editorial veterinary clinic website — team, services and a step-by-step visit planner.",
+    },
+    concept: {
+      pl: "Brzozowe Centrum Weterynarii to fikcyjna przychodnia dla psów i kotów. Leśna zieleń, kremowe tło i elegancki szeryf dają poczucie spokoju i opieki. Opiekun zwierzęcia od razu widzi, kto się czym zajmuje, i może zaplanować wizytę bez dzwonienia.",
+      en: "Brzozowe Veterinary Centre is a fictional clinic for dogs and cats. Forest green, a cream background and an elegant serif convey calm and care. Owners see at once who treats what, and can plan a visit without phoning.",
+    },
+    direction: [
+      {
+        title: { pl: "Ludzie na pierwszym planie", en: "People first" },
+        text: {
+          pl: "Zespół i specjalizacje lekarzy pokazane czytelnie — z linkami do usług, którymi się zajmują.",
+          en: "The team and their specialisms are clear — linked to the services each vet leads.",
+        },
+      },
+      {
+        title: { pl: "Wizyta w sześciu krokach", en: "A visit in six steps" },
+        text: {
+          pl: "Pacjent, usługa, lekarz, termin, dane i podsumowanie. Wersja demonstracyjna — nic nie jest wysyłane.",
+          en: "Patient, service, vet, time, details and summary. A demo flow — nothing is submitted.",
+        },
+      },
+      {
+        title: { pl: "Spokojna zieleń", en: "Quiet green" },
+        text: {
+          pl: "Leśna zieleń i beże zamiast klinicznej bieli — strona kojarzy się z troską, nie z lękiem.",
+          en: "Forest green and beige instead of clinical white — the site feels like care, not anxiety.",
+        },
+      },
+    ],
+    palette: [
+      { name: { pl: "Kość", en: "Ivory" }, hex: "#F7F6F1" },
+      { name: { pl: "Las", en: "Forest" }, hex: "#24483D" },
+      { name: { pl: "Szałwia", en: "Sage" }, hex: "#A7B99A" },
+      { name: { pl: "Piasek", en: "Sand" }, hex: "#E9E1D4" },
+    ],
+    typography: {
+      pl: "Elegancki szeryf w nagłówkach, przyjazny grotesk w tekście i monospace w detalach.",
+      en: "An elegant serif for headlines, a friendly grotesque for text and monospace for details.",
+    },
+    keywords: { pl: ["Troska", "Spokój", "Zaufanie"], en: ["Care", "Calm", "Trust"] },
+    scope: { pl: ["Projekt UI", "Kreator wizyty", "Podstrony usług", "Development"], en: ["UI design", "Visit planner", "Service pages", "Development"] },
+    brief: {
+      task: {
+        pl: "Przychodnia ma wielu specjalistów, ale pacjenci nie wiedzą, do kogo się zapisać. Strona ma to uporządkować i ułatwić umówienie wizyty.",
+        en: "The clinic has many specialists, but owners don’t know whom to book. The site should make that clear and make booking easy.",
+      },
+      done: {
+        pl: ["Usługi powiązane z lekarzami, którzy je prowadzą", "Kreator wizyty w 6 krokach", "Galeria i strona pacjentów", "Wersja mobilna z szybkim kontaktem"],
+        en: ["Services linked to the vets who lead them", "Six-step visit planner", "Gallery and patients page", "Mobile version with quick contact"],
+      },
+    },
+    cover: { src: brzozoweHome, alt: { pl: "Brzozowe — strona główna przychodni weterynaryjnej", en: "Brzozowe — veterinary clinic homepage" } },
+    screens: [
+      { kind: "desktop", src: brzozoweHome, label: { pl: "Strona główna", en: "Homepage" }, alt: { pl: "Brzozowe — strona główna", en: "Brzozowe — homepage" } },
+      {
+        kind: "desktop",
+        src: brzozoweBooking,
+        label: { pl: "Kreator wizyty", en: "Visit planner" },
+        alt: { pl: "Brzozowe — kreator umawiania wizyty w sześciu krokach", en: "Brzozowe — six-step visit planner" },
+      },
+      { kind: "desktop", src: brzozoweTeam, label: { pl: "Zespół", en: "Team" }, alt: { pl: "Brzozowe — strona zespołu", en: "Brzozowe — team page" } },
+      { kind: "mobile", src: brzozoweMobileHome, label: { pl: "Telefon — start", en: "Mobile — home" }, alt: { pl: "Brzozowe — strona główna na telefonie", en: "Brzozowe — homepage on a phone" } },
+      { kind: "mobile", src: brzozoweMobileContact, label: { pl: "Telefon — kontakt", en: "Mobile — contact" }, alt: { pl: "Brzozowe — kontakt na telefonie", en: "Brzozowe — contact on a phone" } },
+    ],
+    art: "atelier",
+    theme: { tint: "rgba(36, 72, 61, 0.35)", accent: "#A7B99A" },
+  },
+  {
+    slug: "atelier-auto",
+    index: "03",
     name: "Atelier Auto",
     category: "Automotive Detailing",
     summary: {
@@ -133,6 +302,16 @@ export const projects: Project[] = [
     },
     keywords: { pl: ["Precyzja", "Refleks", "Detal"], en: ["Precision", "Reflection", "Detail"] },
     scope: { pl: ["Projekt UI", "Kalkulator wyceny", "Development", "Motion"], en: ["UI design", "Price estimator", "Development", "Motion"] },
+    brief: {
+      task: {
+        pl: "Pokazać detailing premium tak, żeby klient od razu poczuł jakość — i poznał orientacyjną cenę jeszcze przed telefonem.",
+        en: "Present premium detailing so visitors feel the quality at once — and see an indicative price before they call.",
+      },
+      done: {
+        pl: ["Ciemna, „nocna” identyfikacja z szampańskim akcentem", "Interaktywny kalkulator wyceny", "Usługi opisane jak specyfikacja", "Animacje i wersja mobilna"],
+        en: ["A dark, after-hours identity with a champagne accent", "Interactive price estimator", "Services written like a spec sheet", "Motion and a mobile version"],
+      },
+    },
     liveUrl: "https://atelier-auto-premium.vercel.app",
     cover: { src: atelierHome, alt: { pl: "Atelier Auto — strona główna", en: "Atelier Auto — homepage" } },
     screens: [
@@ -149,7 +328,7 @@ export const projects: Project[] = [
   },
   {
     slug: "brut",
-    index: "02",
+    index: "04",
     name: "Brut",
     category: "Barbershop",
     summary: {
@@ -195,6 +374,16 @@ export const projects: Project[] = [
     },
     keywords: { pl: ["Kontrast", "Rzemiosło", "Charakter"], en: ["Contrast", "Craft", "Character"] },
     scope: { pl: ["Identyfikacja", "Projekt UI", "Rezerwacja online", "Development"], en: ["Identity", "UI design", "Online booking", "Development"] },
+    brief: {
+      task: {
+        pl: "Wyróżnić barbershop na tle typowych stron i skrócić drogę od wejścia na stronę do rezerwacji.",
+        en: "Make a barbershop stand out from template sites and shorten the path from landing to booking.",
+      },
+      done: {
+        pl: ["Surowa identyfikacja: czerń, kość i rdzawy akcent", "Rezerwacja w 3 krokach: usługa, barber, termin", "Cennik z czasem trwania usług", "Wersja mobilna"],
+        en: ["A raw identity: black, bone and a rust accent", "Three-step booking: service, barber, time", "Price list with durations", "Mobile version"],
+      },
+    },
     liveUrl: "https://brut-barber-shop.vercel.app",
     cover: { src: brutHome, alt: { pl: "Brut — strona główna", en: "Brut — homepage" } },
     screens: [
@@ -211,7 +400,7 @@ export const projects: Project[] = [
   },
   {
     slug: "coffee-bakery",
-    index: "03",
+    index: "05",
     name: "Coffee & Bakery",
     category: "Hospitality",
     summary: {
@@ -257,6 +446,16 @@ export const projects: Project[] = [
     },
     keywords: { pl: ["Ciepło", "Rytuał", "Gościnność"], en: ["Warmth", "Ritual", "Hospitality"] },
     scope: { pl: ["Projekt UI", "Development"], en: ["UI design", "Development"] },
+    brief: {
+      task: {
+        pl: "Strona lokalnej kawiarni, która brzmi jak ludzie zza lady — z menu i godzinami otwarcia zawsze pod ręką.",
+        en: "A local coffee shop site that sounds like the people behind the counter — with the menu and hours always at hand.",
+      },
+      done: {
+        pl: ["Menu w stylu gazety z cenami", "Status „otwarte teraz” w nawigacji", "Ciepła paleta i szeryfowa typografia", "Wersja mobilna"],
+        en: ["Newspaper-style menu with prices", "“Open now” status in the navigation", "Warm palette and serif typography", "Mobile version"],
+      },
+    },
     liveUrl: "https://coffe-bakehouse.vercel.app",
     cover: { src: coffeeHome, alt: { pl: "Coffee & Bakery (Ninepence) — strona główna", en: "Coffee & Bakery (Ninepence) — homepage" } },
     screens: [
@@ -272,8 +471,73 @@ export const projects: Project[] = [
     theme: { tint: "rgba(180, 80, 47, 0.18)", accent: "#B4502F" },
   },
   {
+    slug: "beyond-earth",
+    index: "06",
+    name: "Beyond Earth",
+    category: "Interactive Experience",
+    summary: {
+      pl: "Interaktywna podróż do sześciu planet poza Układem Słonecznym — mapa gwiazd, eksplorator 3D i prawdziwe dane NASA.",
+      en: "An interactive journey to six planets beyond the Solar System — a star map, a 3D explorer and real NASA data.",
+    },
+    concept: {
+      pl: "Beyond Earth to autorskie doświadczenie edukacyjne: od mapy gwiazd, przez kinową podróż, po trójwymiarową planetę i porównanie z Ziemią. Każda liczba pochodzi z NASA Exoplanet Archive i ma oznaczony status — zmierzona, wyliczona albo z modelu.",
+      en: "Beyond Earth is a self-initiated educational experience: from a star map, through a cinematic journey, to a 3D planet and a comparison with Earth. Every figure comes from the NASA Exoplanet Archive and is labelled as measured, derived or modelled.",
+    },
+    direction: [
+      {
+        title: { pl: "Kino w przeglądarce", en: "Cinema in the browser" },
+        text: {
+          pl: "Jedna scena WebGL prowadzi od mapy gwiazd do planety — bez przeładowań strony.",
+          en: "A single WebGL scene leads from the star map to the planet — with no page reloads.",
+        },
+      },
+      {
+        title: { pl: "Uczciwe dane", en: "Honest data" },
+        text: {
+          pl: "Sposób zapisu liczby mówi, czy wartość jest zmierzona, wyliczona czy szacowana.",
+          en: "The way each number is drawn tells you whether it is measured, derived or estimated.",
+        },
+      },
+      {
+        title: { pl: "Przewodnik COSMO", en: "COSMO the guide" },
+        text: {
+          pl: "Mały astronauta podpowiada, co zrobić dalej, więc doświadczenie nie wymaga instrukcji.",
+          en: "A small astronaut suggests what to do next, so the experience needs no manual.",
+        },
+      },
+    ],
+    palette: [
+      { name: { pl: "Próżnia", en: "Void" }, hex: "#03040A" },
+      { name: { pl: "Północ", en: "Midnight" }, hex: "#070B1A" },
+      { name: { pl: "Gwiazda", en: "Starlight" }, hex: "#E9ECF5" },
+      { name: { pl: "Poświata", en: "Glow" }, hex: "#8EA8FF" },
+    ],
+    typography: {
+      pl: "Szeroki grotesk w tytułach, neutralny grotesk w tekście i monospace w danych.",
+      en: "A wide grotesque for titles, a neutral grotesque for text and monospace for data.",
+    },
+    keywords: { pl: ["Odkrywanie", "Skala", "Ciekawość"], en: ["Discovery", "Scale", "Curiosity"] },
+    scope: { pl: ["Koncept", "Projekt UI", "WebGL / 3D", "Development"], en: ["Concept", "UI design", "WebGL / 3D", "Development"] },
+    brief: {
+      task: {
+        pl: "Pokazać złożone dane naukowe tak, żeby chciało się je odkrywać — zrozumiale dla każdego, bez upraszczania faktów.",
+        en: "Present complex scientific data so people want to explore it — clear for anyone, without bending the facts.",
+      },
+      done: {
+        pl: ["Mapa gwiazd i kinowa podróż w WebGL", "Eksplorator planet 3D i porównanie z Ziemią", "Dane z NASA z oznaczeniem pewności", "Wersja na telefon i tryb bez WebGL"],
+        en: ["WebGL star map and cinematic journey", "3D planet explorer and Earth comparison", "NASA data with confidence labels", "Mobile version and a no-WebGL fallback"],
+      },
+    },
+    cover: { src: beyondHome, alt: { pl: "Beyond Earth — ekran startowy", en: "Beyond Earth — start screen" } },
+    screens: [
+      { kind: "desktop", src: beyondHome, label: { pl: "Ekran startowy", en: "Start screen" }, alt: { pl: "Beyond Earth — ekran startowy z mapą gwiazd", en: "Beyond Earth — start screen over the star map" } },
+    ],
+    art: "aether",
+    theme: { tint: "rgba(142, 168, 255, 0.18)", accent: "#8EA8FF" },
+  },
+  {
     slug: "aether-one",
-    index: "04",
+    index: "07",
     name: "Aether One",
     category: "Premium Audio / Product Concept",
     summary: {
@@ -319,6 +583,16 @@ export const projects: Project[] = [
     },
     keywords: { pl: ["Cisza", "Rezonans", "Obiekt"], en: ["Silence", "Resonance", "Object"] },
     scope: { pl: ["Koncept produktu", "Projekt UI", "Motion", "Development"], en: ["Product concept", "UI design", "Motion", "Development"] },
+    brief: {
+      task: {
+        pl: "Zaprezentować produkt premium jak obiekt w galerii — scena po scenie, bez przeładowania informacjami.",
+        en: "Present a premium product like an object in a gallery — scene by scene, without information overload.",
+      },
+      done: {
+        pl: ["Narracja oparta na przewijaniu", "Model 3D rozkładany na warstwy", "Opisy techniczne i motion", "Dopracowana wydajność animacji"],
+        en: ["Scroll-driven storytelling", "3D model taken apart into layers", "Technical captions and motion", "Tuned animation performance"],
+      },
+    },
     liveUrl: "https://aether-one-dusky.vercel.app",
     cover: { src: aetherHome, alt: { pl: "Aether One — strona premierowa słuchawek", en: "Aether One — headphone launch page" } },
     screens: [
